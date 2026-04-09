@@ -1,0 +1,86 @@
+\ProvidesPackage{custom_macros}[2026/04/09 Custom Math and Formatting Macros]
+
+\RequirePackage{mathtools}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{dsfont}
+\RequirePackage{hologo}
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+
+% ==========================================
+% Math Operators and Symbols
+% ==========================================
+\newcommand{\N}{\mathds{N}}
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\I}{\mathds{I}}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\Q}{\mathds{Q}}
+\newcommand{\C}{\mathds{C}}
+
+\newcommand{\unit}{%
+  \mathds{1}%
+  \kern-0.07em%
+  \raisebox{0.4ex}{%
+    \char"0302%
+  }%
+}
+
+\renewcommand\norm[1]{\left\Vert#1\right\Vert}
+\renewcommand\abs[1]{\left\vert#1\right\vert}
+\renewcommand\var[1]{\mathrm{var}#1}
+\renewcommand\trace[1]{\mathrm{tr}}
+\renewcommand\vec[1]{\mathbf{#1}}
+
+% Calculus
+\newcommand{\deriv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\dderiv}[2]{\frac{\mathrm{d}^2#1}{\mathrm{d}^2#2}}
+\newcommand{\pderiv}[2]{\frac{\partial#1}{\partial#2}}
+\newcommand{\ppderiv}[2]{\frac{\partial^2#1}{\partial#2^2}}
+\newcommand{\res}[2]{\mathrm{Res}_{#2}\,#1}
+\newcommand\intinf{\int_{-\infty}^{+\infty}}
+
+\renewcommand{\d}{\mathrm{d}}
+\renewcommand{\Re}{\mathfrak{Re}}
+\renewcommand{\Im}{\mathfrak{Im}}
+
+% Topology
+\newcommand{\inter}[1]{{\mathrm{Int}\,#1}}
+\newcommand{\exter}[1]{{\mathrm{Ext}\,#1}}
+
+% Cyrillic Sha (if needed, otherwise can be commented out to avoid missing fonts)
+% \DeclareFontFamily{U}{wncy}{}
+% \DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+% \DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+% \DeclareMathSymbol{\Sh}{\mathord}{mcy}{"58} 
+
+% ==========================================
+% Code Listing Styling
+% ==========================================
+\definecolor{codegreen}{rgb}{0.1,0.4,0.1}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\scriptsize,  % Adjust font size here
+	breakatwhitespace=false,         
+	breaklines=true,                 
+	captionpos=b,                    
+	keepspaces=true,                 
+	numbers=left,                    
+	numbersep=5pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=2
+}
+\lstset{style=mystyle}
+
+\endinput

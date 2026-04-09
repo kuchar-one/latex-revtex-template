@@ -1,0 +1,140 @@
+\documentclass[%
+reprint,
+bibnotes,
+aps,
+pra,
+]{revtex4-2}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{mplblue}{HTML}{1F77B4}
+\definecolor{mplgreen}{HTML}{2CA02C}
+\definecolor{mplred}{HTML}{D62728}
+\definecolor{mplpurple}{HTML}{9467BD}
+\definecolor{mplolive}{HTML}{BCBD22}
+\usepackage[colorlinks=true, allcolors=mplblue]{hyperref}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{dsfont}
+\usepackage{hologo}
+\usepackage{physics}
+\usepackage{lipsum}
+\usepackage{url}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Import custom macros from thesis
+\usepackage{custom_macros}
+
+\makeatletter
+% Suppress natbib loading internally to allow biblatex to take control
+\expandafter\let\csname ver@natbib.sty\endcsname\undefined
+% Save original commands before biblatex redefines them as preamble-only
+\let\orig@bibdata\bibdata
+\let\orig@bibstyle\bibstyle
+\let\orig@citation\citation
+% Undefine natbib/revtex citation and bibliography commands
+\let\bibhang\undefined
+\let\citename\undefined
+\let\bibfont\undefined
+\let\Citeauthor\undefined
+\let\textcite\undefined
+\let\citetext\undefined
+\let\defcitealias\undefined
+\let\citet\undefined
+\let\citep\undefined
+\let\citealt\undefined
+\let\citealp\undefined
+\let\Citet\undefined
+\let\Citep\undefined
+\let\Citealt\undefined
+\let\Citealp\undefined
+\let\citefullauthor\undefined
+\let\bibcite\undefined
+% Neutralize revtex's internal bibliography hooks
+\let\@bibdataout@rev\@empty
+\let\@bibdataout@init\@empty
+\makeatother
+\usepackage[backend=biber,style=phys,articletitle=false,biblabel=brackets,chaptertitle=false,pageranges=false,maxbibnames=5,minbibnames=1]{biblatex}
+\addbibresource{resources/bibliography.bib}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+
+\AfterEndPreamble{
+  \makeatletter
+  \def\bibdata#1{}
+  \def\bibstyle#1{}
+  \def\citation#1{}
+  \makeatother
+}
+
+\graphicspath{{resources/img/}}
+
+\begin{document}
+
+\preprint{APS/123-QED}
+
+\title{Paper Title Details}% Force line breaks with \\
+
+\author{Author Name}
+\email{author@example.com}
+\affiliation{%
+ Department of Optics
+}%
+
+\date{\today}
+
+\begin{abstract}
+	\lipsum[1]
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\lipsum[2-3]
+
+\begin{equation}
+	E = mc^2 \label{eq:einstein}
+\end{equation}
+
+Here is a reference to the equation: \eqref{eq:einstein}. Notice that the non-breaking space is handled automatically by the \texttt{.latexmkrc} script!
+
+\begin{acknowledgments}
+	We acknowledge support...
+\end{acknowledgments}
+
+\printbibliography
+
+\clearpage
+\pagestyle{plain}
+\onecolumngrid
+\appendix
+\renewcommand{\appendixname}{Supplement}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\theHtable}{S\Roman{table}}
+\renewcommand{\theHfigure}{fig.app.\arabic{figure}}
+
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\vfill
+\begin{center}
+	\vspace*{1em}
+	\textbf{\Large Supplemental Material}\\[1em]
+
+	Author Name\\
+	\textit{Department of Optics}
+
+\end{center}
+\vspace*{2em}
+
+\section{First Supplemental Section}
+\lipsum[4]
+
+\end{document}
